@@ -150,7 +150,7 @@
       <div id="settingsSheet" class="sheet hidden">
         <div class="sheet-body">
           <div class="sheet-title">设置</div>
-          <div class="builtin-note">已内置 API Key（加密存储，无需填写）</div>
+          <div class="builtin-note">已内置 API Key，无需填写</div>
           <label class="field">
             <span>识别模型</span>
             <input id="visionModel" type="text" placeholder="deepseek-flash" />
@@ -159,7 +159,7 @@
             <span>批改模型</span>
             <input id="chatModel" type="text" placeholder="deepseek-chat" />
           </label>
-          <p class="hint">密钥已用 AES-256-GCM 加密内置在应用里，运行时才解密到内存；批改时图片直接发给 DeepSeek 官方接口，不经过任何第三方。</p>
+
           <div class="actions">
             <button id="btnSaveSettings" class="btn btn-primary">保存</button>
             <button id="btnCloseSettings" class="btn btn-ghost">取消</button>
