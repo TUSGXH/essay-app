@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#2f6df6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>作文批改</title>
+    <script type="module" crossorigin src="./assets/index-hh2UD5qU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-aD6yL2km.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">作文批改</div>
+        <button id="btnSettings" class="icon-btn" aria-label="设置">⚙</button>
+      </header>
+
+      <main>
+        <section id="viewHome">
+          <div class="card">
+            <div class="card-title">第 1 步 · 拍作文</div>
+            <p class="hint">一页一张，多页可连拍。字迹清晰、光线均匀效果最好。</p>
+            <div class="actions">
+              <label class="btn btn-primary">
+                拍照 / 选图
+                <input id="fileInput" type="file" accept="image/*" capture="environment" multiple hidden />
+              </label>
+              <button id="btnClear" class="btn btn-ghost" disabled>清空</button>
+            </div>
+            <div id="thumbs" class="thumbs"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">第 2 步 · 题目要求（可不填）</div>
+            <textarea id="requirement" rows="2" placeholder="例：以《学习的意义》为题写一篇 800 字议论文"></textarea>
+          </div>
+
+          <button id="btnGrade" class="btn btn-primary btn-lg" disabled>开始批改</button>
+
+          <div id="progress" class="progress hidden">
+            <div class="spinner"></div>
+            <div id="progressText" class="progress-text">准备中…</div>
+          </div>
+        </section>
+
+        <section id="viewResult" class="hidden">
+          <div class="score-card">
+            <div class="score-num" id="scoreNum">--</div>
+            <div class="score-label">总分（百分制）</div>
+            <div id="subscores" class="subscores"></div>
+          </div>
+          <div class="card" id="paragraphsCard">
+            <div class="card-title">逐段点评</div>
+            <div id="paragraphs" class="paragraphs"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">行文脉络</div>
+            <div id="outline" class="text"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">优点</div>
+            <div id="strengths" class="text"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">不足</div>
+            <div id="weaknesses" class="text"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">优化建议</div>
+            <ol id="suggestions" class="suggestions"></ol>
+          </div>
+          <div class="card">
+            <div class="card-title">总评</div>
+            <div id="summary" class="text"></div>
+          </div>
+          <div class="actions actions-sticky">
+            <button id="btnExport" class="btn btn-primary">导出批改单（Word）</button>
+            <button id="btnAgain" class="btn btn-ghost">再批一篇</button>
+          </div>
+        </section>
+      </main>
+
+      <div id="settingsSheet" class="sheet hidden">
+        <div class="sheet-body">
+          <div class="sheet-title">设置</div>
+          <label class="field">
+            <span>DeepSeek API Key</span>
+            <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>识别模型</span>
+            <input id="visionModel" type="text" placeholder="deepseek-flash" />
+          </label>
+          <label class="field">
+            <span>批改模型</span>
+            <input id="chatModel" type="text" placeholder="deepseek-chat" />
+          </label>
+          <p class="hint">Key 只保存在本机浏览器里，不会上传到任何服务器；批改时的图片会直接发给你填写的 DeepSeek 接口。</p>
+          <div class="actions">
+            <button id="btnSaveSettings" class="btn btn-primary">保存</button>
+            <button id="btnCloseSettings" class="btn btn-ghost">取消</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+  </body>
+</html>
