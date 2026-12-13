@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link id="manifestLink" rel="manifest" href="./manifest.webmanifest" />
     <title>作文批改</title>
-    <script type="module" crossorigin src="./assets/index-BXpl9OGf.js"></script>
+    <script type="module" crossorigin src="./assets/index-ICDkpxgp.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-_ZBbLU3Q.css">
   </head>
   <body>
@@ -113,7 +113,7 @@
         <section id="viewResult" class="hidden">
           <div class="score-card">
             <div class="score-num" id="scoreNum">--</div>
-            <div class="score-label">总分（百分制）</div>
+            <div class="score-label">总分（60 分制）</div>
             <div id="subscores" class="subscores"></div>
           </div>
           <div class="card" id="paragraphsCard">
@@ -139,6 +139,14 @@
           <div class="card">
             <div class="card-title">总评</div>
             <div id="summary" class="text"></div>
+          </div>
+          <div class="card hidden" id="upgradedCard">
+            <div class="card-title">升格文</div>
+            <div id="upgraded" class="text"></div>
+          </div>
+          <div class="card hidden" id="upgradeCommentsCard">
+            <div class="card-title">升格文段评</div>
+            <div id="upgradeComments" class="paragraphs"></div>
           </div>
           <div class="actions actions-sticky">
             <button id="btnExport" class="btn btn-primary">导出批改单（Word）</button>
