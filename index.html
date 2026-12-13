@@ -6,26 +6,50 @@
     <meta name="theme-color" content="#2f6df6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="manifest" href="./manifest.webmanifest" />
+    <link id="manifestLink" rel="manifest" href="./manifest.webmanifest" />
     <title>作文批改</title>
-    <script type="module" crossorigin src="./assets/index-C6oj8MbN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CA1DPvOV.css">
+    <script type="module" crossorigin src="./assets/index-IV4ztPiz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ddk1FvMQ.css">
   </head>
   <body>
     <div id="app">
       <header class="topbar">
-        <div class="brand">作文批改</div>
+        <button id="btnHome" class="icon-btn hidden" aria-label="返回首页">‹</button>
+        <div class="brand" id="appTitle">作文批改</div>
         <button id="btnSettings" class="icon-btn" aria-label="设置">⚙</button>
       </header>
 
       <main>
-        <!-- ========== 首页 ========== -->
-        <section id="viewHome">
-          <div class="modetabs">
-            <button class="modetab active" data-mode="single">单篇批改</button>
-            <button class="modetab" data-mode="batch">批量批改</button>
+        <!-- ========== 启动页 ========== -->
+        <section id="viewLauncher">
+          <div class="launcher-intro">
+            <div class="li-title">选择批改方式</div>
+            <div class="li-sub">单篇给一位学生；批量给一个班</div>
           </div>
 
+          <a class="entry entry-single" href="?mode=single">
+            <div class="entry-icon">单</div>
+            <div class="entry-main">
+              <div class="entry-title">单篇批改</div>
+              <div class="entry-desc">拍一两位学生，逐张看点评</div>
+            </div>
+            <div class="entry-arrow">›</div>
+          </a>
+
+          <a class="entry entry-batch" href="?mode=batch">
+            <div class="entry-icon">批</div>
+            <div class="entry-main">
+              <div class="entry-title">批量批改</div>
+              <div class="entry-desc">一个班几十份，按每篇页数自动分组</div>
+            </div>
+            <div class="entry-arrow">›</div>
+          </a>
+
+          <div class="launcher-tip">提示：在浏览器里「添加到主屏幕」后，可以把这两个入口分别放成两个图标。</div>
+        </section>
+
+        <!-- ========== 批改工作台（单篇/批量共用） ========== -->
+        <section id="viewHome" class="hidden">
           <div class="card">
             <div class="card-title">第 1 步 · 拍作文</div>
             <p class="hint" id="modeHint">一页一张，多页可连拍。字迹清晰、光线均匀效果最好。</p>
@@ -58,7 +82,7 @@
           </div>
 
           <div class="card">
-            <div class="card-title" id="requirementTitle">第 3 步 · 题目要求（可不填）</div>
+            <div class="card-title">第 3 步 · 题目要求（可不填）</div>
             <textarea id="requirement" rows="2" placeholder="例：以《学习的意义》为题写一篇 800 字议论文"></textarea>
           </div>
 
