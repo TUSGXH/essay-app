@@ -1,0 +1,16 @@
+{
+  "name": "作文批改 · 批量",
+  "short_name": "批量批改",
+  "description": "一个班几十份，按每篇页数自动分组批改",
+  "start_url": "./index.html?mode=batch",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#12a150",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "./icon-batch-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-batch-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
