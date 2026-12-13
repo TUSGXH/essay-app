@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link id="manifestLink" rel="manifest" href="./manifest.webmanifest" />
     <title>作文批改</title>
-    <script type="module" crossorigin src="./assets/index-bQhETHfM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D2swnemH.css">
+    <script type="module" crossorigin src="./assets/index-BELZdr7Y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-5vrpEPOT.css">
   </head>
   <body>
     <div id="app">
@@ -174,12 +174,32 @@
             <button id="btnCloseSettings" class="btn btn-ghost">取消</button>
           </div>
 
+          <p class="disclaimer-line">本工具由 AI 生成批改建议，仅供参考，不作为评分依据；图片将发送至第三方接口处理，请勿上传含个人隐私的内容。</p>
+
           <div class="reward">
             <div class="reward-divider"></div>
             <div class="reward-title">这个工具帮到你了吗</div>
             <img class="reward-qr" src="./reward-qr.png" alt="赞赏码" />
             <div class="reward-caption">滚滚长江东逝水 的赞赏码</div>
           </div>
+        </div>
+      </div>
+
+      <div id="disclaimerMask" class="disclaimer-mask hidden">
+        <div class="disclaimer-card">
+          <div class="disclaimer-title">使用须知</div>
+          <ol class="disclaimer-list">
+            <li>本工具的评分与评语由 <b>AI 生成，仅供参考</b>，最终以老师评定为准。</li>
+            <li>作文图片会上传至 <b>DeepSeek 官方接口</b>处理，请先遮挡姓名、学号等个人信息。</li>
+            <li>请确认你已获得该作文的<b>合法处理授权</b>（学生本人或监护人同意）。</li>
+            <li>服务可能因额度或网络原因中断，开发者不承担由此产生的损失。</li>
+          </ol>
+          <label class="disclaimer-check">
+            <input id="disclaimerAgree" type="checkbox" />
+            <span>我已阅读并同意上述条款</span>
+          </label>
+          <button id="btnDisclaimerOk" class="btn btn-primary" disabled>开始使用</button>
+          <div class="disclaimer-foot">继续使用即表示你已阅读、理解并同意本声明</div>
         </div>
       </div>
 
